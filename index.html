@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>羊とイッヌ ― デモプレイ</title>
+<meta name="description" content="ボードゲーム「羊とイッヌ」のルール説明とデモプレイ">
+<meta name="theme-color" content="#f5f3ef">
+<link rel="icon" href="assets/img/sheep.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- タイトル -->
+  <section id="scr-title" class="screen active" aria-label="タイトル">
+    <div class="title-wrap">
+      <div class="title-circle">
+        <h1 class="logo" aria-label="羊とイッヌ"><span>羊</span><span>と</span><span>イ</span><span class="small">ッ</span><span>ヌ</span></h1>
+        <img class="t-sheep" src="assets/img/sheep.png" alt="">
+        <img class="t-dog d1" src="assets/img/dog_blue.png" alt="">
+        <img class="t-dog d2" src="assets/img/dog_beige.png" alt="">
+        <img class="t-dog d3" src="assets/img/dog_black.png" alt="">
+        <img class="t-dog d4" src="assets/img/dog_purple.png" alt="">
+      </div>
+      <div class="title-side">
+        <p class="concept">囲って、取り除いて、温存する</p>
+        <ul class="target">
+          <li>参加人数 2〜5人</li>
+          <li>対象 約8歳以上</li>
+        </ul>
+        <div class="menu">
+          <button class="btn big" data-go="rules">ルール説明を見る</button>
+          <button class="btn big primary" data-go="setup">デモプレイ</button>
+          <button class="btn big" data-go="watch">CPUの対戦を見る</button>
+          <a class="btn big" href="羊とイッヌ_ルールブック.pdf" target="_blank" rel="noopener">ルールブック（PDF）</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ルール説明（スライド） -->
+  <section id="scr-rules" class="screen" aria-label="ルール説明">
+    <div class="rules-head">
+      <button class="btn small" id="rules-back">← もどる</button>
+      <div class="dots" id="rules-dots"></div>
+      <button class="btn small" id="rules-auto" aria-pressed="false">▶ 自動で進む</button>
+    </div>
+    <div class="stage-wrap" id="stage-wrap">
+      <div class="stage" id="stage" tabindex="0" aria-live="polite"></div>
+    </div>
+    <p class="caption" id="rules-caption"></p>
+    <div class="rules-foot">
+      <button class="btn" id="rules-prev">◀ 前へ</button>
+      <button class="btn" id="rules-replay">↺ アニメをもう一度</button>
+      <button class="btn primary" id="rules-next">次へ ▶</button>
+    </div>
+  </section>
+
+  <!-- 遊ぶ人の設定 -->
+  <section id="scr-setup" class="screen" aria-label="設定">
+    <div class="setup-box">
+      <h2>デモプレイの設定</h2>
+      <div class="row">
+        <span class="lbl">参加人数</span>
+        <div class="seg" id="setup-count"></div>
+      </div>
+      <div id="setup-players"></div>
+      <div class="row">
+        <span class="lbl">アニメの速さ</span>
+        <div class="seg" id="setup-speed">
+          <button data-v="1.6">ゆっくり</button><button data-v="1" class="on">ふつう</button><button data-v="0.5">はやい</button>
+        </div>
+      </div>
+      <p class="note">羊は「人数＋1」匹。中央に1匹置いたあと、各プレイヤーが1匹ずつ置いてから始まります。</p>
+      <div class="row end">
+        <button class="btn" data-go="title">もどる</button>
+        <button class="btn primary big" id="setup-start">はじめる</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ゲーム -->
+  <section id="scr-game" class="screen" aria-label="デモプレイ">
+    <header class="g-head">
+      <button class="btn small" id="g-quit">← タイトル</button>
+      <div class="turn" id="g-turn"></div>
+      <div class="g-tools">
+        <button class="btn small" id="g-pause" hidden>⏸ 一時停止</button>
+        <button class="btn small" id="g-rules">ルール</button>
+      </div>
+    </header>
+    <div class="g-main">
+      <aside class="panels" id="g-panels"></aside>
+      <div class="board-col">
+        <div class="board" id="board">
+          <svg class="grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" id="grid"></svg>
+          <div class="layer" id="layer-sheep"></div>
+          <div class="layer" id="layer-dogs"></div>
+          <div class="layer" id="layer-ui"></div>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="actions" id="g-actions"></div>
+        <div class="hint" id="g-hint"></div>
+        <ol class="log" id="g-log"></ol>
+      </aside>
+    </div>
+  </section>
+
+</div>
+
+<!-- アニメーション用の層 -->
+<div id="fx" aria-hidden="true"></div>
+<div id="modal" hidden></div>
+
+<script src="announce.js"></script>
+<script src="rules.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

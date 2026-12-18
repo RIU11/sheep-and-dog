@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>羊とイッヌ ルールブック</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root{ --bg:#f5f3ef; --navy:#3b4a6b; --brown:#7a3e1d; --orange:#af5932; --line:#95a5c6; --circle:#c2cadd; --soft:#ecd9cc;
+    --pop:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif; --body:"M PLUS Rounded 1c","Yu Gothic","Meiryo",sans-serif; }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#ddd}
+  body{font-family:var(--body);font-weight:500;color:#2b3346;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:210mm;height:297mm;padding:14mm 15mm 12mm;background:var(--bg);position:relative;overflow:hidden;page-break-after:always;break-after:page;margin:0 auto}
+  @media screen{.page{margin:10px auto;box-shadow:0 2px 10px rgba(0,0,0,.2)}}
+  .pno{position:absolute;bottom:7mm;left:0;right:0;text-align:center;font-size:9pt;color:#8b95ab}
+  h1,h2,h3{font-family:var(--pop);font-weight:400;margin:0}
+  h2{font-size:20pt;color:var(--navy);display:flex;align-items:center;gap:10px;margin-bottom:4mm}
+  h2 .num{display:inline-flex;align-items:center;justify-content:center;width:12mm;height:12mm;border-radius:50%;background:var(--navy);color:#fff;font-size:15pt}
+  h3{font-size:13pt;color:var(--brown);margin:5mm 0 2mm}
+  p{margin:1.5mm 0;line-height:1.75;font-size:10.5pt}
+  b,strong{font-weight:800}
+  .em{color:var(--orange);font-weight:800}
+  .box{background:#fff;border-radius:5mm;padding:4mm 5mm;margin:3mm 0}
+  .box.soft{background:var(--soft)}
+  .box.navy{background:var(--navy);color:#fff}
+  .box.navy p{color:#fff}
+  .row{display:flex;gap:5mm;align-items:flex-start}
+  .row > *{flex:1}
+  .center{text-align:center}
+  ul{margin:1mm 0;padding-left:5mm;line-height:1.75;font-size:10.5pt}
+  ol{margin:1mm 0;padding-left:6mm;line-height:1.75;font-size:10.5pt}
+  li{margin:.5mm 0}
+  .fig{display:flex;flex-direction:column;align-items:center;gap:1mm}
+  .fig .cap{font-size:9.5pt;text-align:center;line-height:1.5;color:#3b4a6b;font-weight:700}
+  .fig .cap.ok{color:#2f8a55}
+  .fig .cap.ng{color:#c0392b}
+  .arrow{font-family:var(--pop);font-size:20pt;color:var(--orange);align-self:center;flex:0 0 auto !important}
+  .tag{display:inline-block;background:var(--navy);color:#fff;border-radius:99px;padding:0 3mm;font-size:9pt;margin-right:1mm}
+  .tag.or{background:var(--orange)}
+  table{border-collapse:collapse;width:100%;font-size:10pt}
+  th,td{border-bottom:1px dashed #cdd3df;padding:2mm 2mm;text-align:left;vertical-align:top;line-height:1.6}
+  th{color:var(--brown);white-space:nowrap}
+  .cards{display:flex;gap:4mm;justify-content:space-between}
+  .card{flex:1;background:#fff;border-radius:4mm;padding:3mm;text-align:center}
+  .card img{width:26mm;border-radius:11%/7.5%}
+  .card .nm{font-family:var(--pop);color:var(--navy);font-size:11pt;margin-top:1mm}
+  .card .sub{font-size:8.5pt;color:#5b6780;line-height:1.5}
+  .ico{height:7mm;vertical-align:middle}
+  .act{display:flex;gap:3mm;align-items:flex-start;background:#fff;border-radius:4mm;padding:3mm 4mm;margin:2.2mm 0}
+  .act .k{flex:0 0 9mm;height:9mm;border-radius:50%;background:var(--orange);color:#fff;font-family:var(--pop);display:flex;align-items:center;justify-content:center;font-size:12pt}
+  .act h4{margin:0 0 .5mm;font-size:11.5pt;color:var(--navy);font-weight:800}
+  .act p{margin:0;font-size:10pt;line-height:1.6}
+  .note{font-size:9pt;color:#5b6780;line-height:1.6}
+
+  /* 表紙 */
+  .cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8mm;padding-top:20mm}
+  .cover .circle{position:relative;width:140mm;height:140mm;border-radius:50%;background:var(--circle)}
+  .cover h1{position:absolute;left:-15mm;right:-15mm;top:12mm;text-align:center;font-size:52pt;color:#f7f7f7;letter-spacing:2px;
+    text-shadow:-2.5px -2.5px 0 #1d2433,2.5px -2.5px 0 #1d2433,-2.5px 2.5px 0 #1d2433,2.5px 2.5px 0 #1d2433,5px 6px 0 #1d2433}
+  .cover h1 small{font-size:.6em}
+  .cover .sheep{position:absolute;left:44mm;top:52mm;width:56mm}
+  .cover .dog{position:absolute;width:29mm}
+  .cover .sub{font-family:var(--pop);font-size:16pt;color:#fff;background:#d08060;border-radius:5mm;padding:3mm 8mm}
+  .cover .spec{display:flex;gap:6mm}
+  .cover .spec div{background:#fff;border-radius:5mm;padding:3mm 7mm;text-align:center;font-weight:800;color:var(--navy);font-size:12pt}
+  .cover .spec small{display:block;font-size:9pt;color:var(--brown)}
+  .cover .rb{font-family:var(--pop);font-size:22pt;color:var(--navy)}
+</style>
+</head>
+<body>
+
+<!-- 1 表紙 -->
+<section class="page cover">
+  <div class="rb">ルールブック</div>
+  <div class="circle">
+    <h1>羊とイ<small>ッ</small>ヌ</h1>
+    <img class="sheep" src="../assets/img/sheep.png" alt="">
+    <img class="dog" style="left:10mm;top:78mm" src="../assets/img/dog_blue.png" alt="">
+    <img class="dog" style="left:101mm;top:78mm" src="../assets/img/dog_beige.png" alt="">
+    <img class="dog" style="left:32mm;top:106mm" src="../assets/img/dog_black.png" alt="">
+    <img class="dog" style="left:76mm;top:107mm" src="../assets/img/dog_purple.png" alt="">
+  </div>
+  <div class="sub">囲って、取り除いて、温存する</div>
+  <div class="spec">
+    <div><small>人数</small>2〜5人</div>
+    <div><small>対象</small>8歳以上</div>
+  </div>
+</section>
+
+<!-- 2 どんなゲーム？／内容物 -->
+<section class="page">
+  <h2><span class="num">1</span>どんなゲーム？</h2>
+  <div class="box">
+    <p>盤の上にいる<span class="em">羊</span>を、自分の<span class="em">犬</span>で取り合うゲームです。</p>
+    <p>羊のまわりの<b>4つの角</b>をすべて自分の犬でうめると、その羊を手に入れられます。相手の犬を囲んで追い出したり、<b>犬カード</b>で盤を一気に書きかえたりしながら、羊を集めましょう。</p>
+  </div>
+  <div class="box navy">
+    <p style="font-family:var(--pop);font-size:13pt">勝ち負け</p>
+    <p>盤から羊がいなくなったら、ゲームはおしまい。<br><b>羊をいちばん多く持っている人の勝ち</b>です。<br>羊の数が同じときは、<b>手元に残っている犬が多い人の勝ち</b>です。</p>
+  </div>
+
+  <h2 style="margin-top:7mm"><span class="num">2</span>中に入っているもの</h2>
+  <table>
+    <tr><th>盤</th><td>たて10本・よこ10本の線が引かれた盤。<br>線で囲まれた四角を「<b>マス</b>」、線が交わる点を「<b>交点</b>」とよびます。</td></tr>
+    <tr><th><img class="ico" src="../assets/img/sheep.png" alt=""> 羊</th><td>遊ぶ人数＋1匹を使います（2人なら3匹、5人なら6匹）。</td></tr>
+    <tr><th><img class="ico" src="../assets/img/dog_black.png" alt=""> 犬</th><td>プレイヤーの色ごとに10匹ずつ。</td></tr>
+    <tr><th><img class="ico" src="../assets/img/card_purple.png" alt="" style="border-radius:2px"> 犬カード</th><td>24枚（4種類×6枚）。カードにかかれた形のとおりに、盤を書きかえられます。</td></tr>
+  </table>
+
+  <h3>羊と犬の置き場所</h3>
+  <div class="row" style="align-items:flex-start">
+    <div class="fig"><div data-fig="place-sheep"></div><div class="cap">羊は「マス」の中に置きます</div></div>
+    <div class="fig"><div data-fig="place-dog"></div><div class="cap">犬は線の「交点」に置きます</div></div>
+  </div>
+  <div class="pno">2</div>
+</section>
+
+<!-- 3 準備 -->
+<section class="page">
+  <h2><span class="num">3</span>ゲームの準備</h2>
+  <ol>
+    <li>盤をまん中に置きます。</li>
+    <li>それぞれ好きな色を選び、その色の<b>犬を10匹</b>手元に置きます。</li>
+    <li>犬カード24枚をよく混ぜて、裏向きの山にします。それぞれ山から<b>2枚</b>引いて、手札にします。<br><span class="note">手札は自分だけが見られます。</span></li>
+    <li>じゃんけんなどで最初の人を決めます。そこから時計回りに進めます。</li>
+    <li>盤のまん中のマスに<b>羊を1匹</b>置きます。</li>
+    <li>最初の人から順に、<b>1人1匹ずつ</b>好きな空いているマスに羊を置きます。</li>
+  </ol>
+  <div class="row" style="margin-top:3mm">
+    <div class="fig"><div data-fig="setup"></div><div class="cap">2人で遊ぶときの準備の例（羊は3匹）</div></div>
+    <div class="box soft" style="flex:0 0 72mm">
+      <p style="font-family:var(--pop);color:var(--brown)">手元に置くもの</p>
+      <p><img class="ico" src="../assets/img/dog_black.png" alt=""> 犬 ×10</p>
+      <p><img class="ico" src="../assets/img/card_purple.png" alt="" style="border-radius:2px"> 犬カード ×2</p>
+      <p class="note">手元の犬がいなくなると、犬を置けなくなります。犬は大事に使いましょう。</p>
+    </div>
+  </div>
+  <div class="box" style="margin-top:5mm">
+    <p>準備ができたら、最初の人からゲームを始めます。</p>
+  </div>
+  <div class="pno">3</div>
+</section>
+
+<!-- 4 自分の番 -->
+<section class="page">
+  <h2><span class="num">4</span>自分の番にすること</h2>
+  <p>自分の番では、次の5つから<span class="em">どれか1つだけ</span>をします。終わったら、左どなりの人の番です。</p>
+  <div class="act"><div class="k">A</div><div><h4>犬を置く</h4><p>手元の犬を1匹、空いている交点に置きます。</p></div></div>
+  <div class="act"><div class="k">B</div><div><h4>カードを引く</h4><p>山から犬カードを1枚引きます。手札は<b>遊ぶ人数と同じ枚数まで</b>しか持てません（2人なら2枚まで）。<br><span class="note">山がなくなったら、捨てたカードを混ぜて新しい山にします。</span></p></div></div>
+  <div class="act"><div class="k">C</div><div><h4>カードを使う</h4><p>手札の犬カードを1枚使って、盤を書きかえます。くわしくは「7 犬カード」を見てください。</p></div></div>
+  <div class="act"><div class="k">D</div><div><h4>犬を連れ戻す</h4><p>盤の上の自分の犬を1匹、手元に戻します。手元の犬が足りなくなったときに使いましょう。</p></div></div>
+  <div class="act"><div class="k">E</div><div><h4>カードを捨てる</h4><p>いらない手札を1枚捨てます。捨てたカードは表向きに置いておきます。</p></div></div>
+  <div class="box soft">
+    <p>どれをしたあとでも、最後に次の2つを確かめます。</p>
+    <p><span class="tag">1</span>相手の犬を囲んだか → 「6 犬を囲む」</p>
+    <p><span class="tag">2</span>羊の4つの角がそろったか → 「5 羊を手に入れる」</p>
+  </div>
+  <div class="pno">4</div>
+</section>
+
+<!-- 5 羊を手に入れる -->
+<section class="page">
+  <h2><span class="num">5</span>羊を手に入れる</h2>
+  <p>羊がいるマスの<b>4つの角（交点）</b>が、すべて<span class="em">同じ人の犬</span>になったら、その人が羊を手に入れます。羊は盤から取って、自分の手元に置きます。</p>
+  <div class="row" style="margin:3mm 0">
+    <div class="fig"><div data-fig="sheep-before"></div><div class="cap">あと1つで4つの角がそろう</div></div>
+    <div class="arrow">▶</div>
+    <div class="fig"><div data-fig="sheep-after"></div><div class="cap ok">黒が右下に置くと<br>4つの角がそろって、羊は黒のもの！</div></div>
+  </div>
+  <div class="row">
+    <div class="fig"><div data-fig="sheep-mixed"></div><div class="cap ng">ちがう色の犬がまざっていると<br>羊は取れません</div></div>
+    <div class="box" style="flex:1.3">
+      <p style="font-family:var(--pop);color:var(--brown)">ポイント</p>
+      <ul>
+        <li>羊を取ったあとも、まわりの犬は盤に残ります。</li>
+        <li>相手の犬が1匹でも角にいると、その羊は取れません。相手の羊をじゃまするときにも使えます。</li>
+        <li>となりのマスの羊と角を共有しているので、うまく置くと2匹ねらえることもあります。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pno">5</div>
+</section>
+
+<!-- 6 犬を囲む -->
+<section class="page">
+  <h2><span class="num">6</span>犬を囲む</h2>
+  <p>ある犬の<b>上・下・左・右の4つの交点</b>がすべて犬でうまると、その犬は「囲まれた」ことになります。<br>
+  <span class="em">ほかの人の番に囲まれた犬は、持ち主の手元に戻ります。</span>（囲む犬は、だれの犬でもかまいません。）</p>
+  <h3>自分の犬だけで囲んだとき</h3>
+  <div class="row" style="gap:3mm">
+    <div class="fig"><div data-fig="sur-1"></div><div class="cap">黒が4つ目の犬を置いて<br>青の犬を囲んだ</div></div>
+    <div class="arrow">▶</div>
+    <div class="fig"><div data-fig="sur-2"></div><div class="cap">青の犬は持ち主の手元へ。<br>空いた交点に</div></div>
+    <div class="arrow">▶</div>
+    <div class="fig"><div data-fig="sur-3"></div><div class="cap ok">黒は手元の犬を<br>置いてもよい（置かなくてもよい）</div></div>
+  </div>
+  <h3>何人かの犬で囲んだとき</h3>
+  <div class="row" style="justify-content:center">
+    <div class="fig"><div data-fig="multi-1"></div><div class="cap">青が置いて、黒の犬が<br>黒・青・紫に囲まれた</div></div>
+    <div class="arrow">▶</div>
+    <div class="fig"><div data-fig="multi-2"></div><div class="cap ng">黒の犬は手元へ戻るが、<br>青は空いた所に置けない</div></div>
+  </div>
+  <div class="box soft" style="margin-top:2mm">
+    <p>囲んだ4匹が<b>すべて自分の犬</b>のときだけ、空いた交点に犬を置くかどうか選べます。置いたことでまた別の犬を囲んだら、同じように戻します。</p>
+  </div>
+  <div class="box" style="margin-top:3mm">
+    <ul>
+      <li><b>自分の番に、自分の犬が囲まれても戻りません。</b>戻るのは、ほかの人の番に囲まれたときだけです。</li>
+      <li><b>盤のいちばん外の線の上にいる犬</b>は、4方向をうめられないので囲まれません。</li>
+    </ul>
+  </div>
+  <div class="pno">6</div>
+</section>
+
+<!-- 7 犬カード -->
+<section class="page">
+  <h2><span class="num">7</span>犬カード</h2>
+  <p>カードの絵の形のとおりに、盤の交点を<span class="em">強制的に書きかえ</span>ます。カードの上の点は、形の目印です。</p>
+  <div class="cards">
+    <div class="card"><img src="../assets/img/card_blue.png" alt=""><div class="nm">ひし形</div><div class="sub">4か所<br>（まん中は書きかえない）</div></div>
+    <div class="card"><img src="../assets/img/card_black.png" alt=""><div class="nm">ななめ</div><div class="sub">ななめに3か所</div></div>
+    <div class="card"><img src="../assets/img/card_purple.png" alt=""><div class="nm">山形</div><div class="sub">上・左・右の3か所</div></div>
+    <div class="card"><img src="../assets/img/card_beige.png" alt=""><div class="nm">一列</div><div class="sub">横にならんだ3か所</div></div>
+  </div>
+  <h3>書きかえのきまり</h3>
+  <table>
+    <tr><th>空いている交点</th><td>→ 自分の犬を置く（手元の犬を使う）</td></tr>
+    <tr><th>相手の犬がいる交点</th><td>→ 自分の犬に入れかえる（手元の犬を使う。相手の犬は持ち主の手元へ）</td></tr>
+    <tr><th>自分の犬がいる交点</th><td>→ 空白にする（その犬は自分の手元へ戻る）</td></tr>
+  </table>
+  <h3>回して使える</h3>
+  <p>カードは<b>0°・90°・180°・270°</b>の4つの向きに回して使えます。</p>
+  <div class="row" style="justify-content:center">
+    <div class="fig"><div data-fig="rot-0"></div><div class="cap">0°</div></div>
+    <div class="fig"><div data-fig="rot-1"></div><div class="cap">90°</div></div>
+    <div class="fig"><div data-fig="rot-2"></div><div class="cap">180°</div></div>
+    <div class="fig"><div data-fig="rot-3"></div><div class="cap">270°</div></div>
+  </div>
+  <div class="box soft">
+    <ul>
+      <li>形が盤からはみ出す場所には使えません。</li>
+      <li>「空いている交点」と「相手の犬の交点」の数だけ、<b>手元の犬が必要</b>です。足りないときは使えません。</li>
+      <li>使ったカードは捨てます。</li>
+    </ul>
+  </div>
+  <div class="pno">7</div>
+</section>
+
+<!-- 8 カードの例 -->
+<section class="page">
+  <h2><span class="num">8</span>カードを使ってみよう</h2>
+  <p>黒の人が、<b>山形のカードを90°回して</b>使う例です。</p>
+  <div class="row" style="margin:3mm 0">
+    <div class="fig"><div data-fig="card-1"></div><div class="cap">橙の丸がカードの形。<br>上は空き・右は紫・下は黒</div></div>
+    <div class="arrow">▶</div>
+    <div class="fig"><div data-fig="card-2"></div><div class="cap ok">上：黒の犬を置く<br>右：紫 → 黒に入れかえ<br>下：黒の犬は手元へ</div></div>
+  </div>
+  <div class="box">
+    <p>この例で使う手元の犬は、空き1か所＋相手の犬1か所で<span class="em">2匹</span>です。下にいた黒の犬は手元に戻るので、手元の犬は差し引き1匹へります。紫の犬は紫の人の手元に戻ります。</p>
+  </div>
+  <h3>こんなときに使おう</h3>
+  <table>
+    <tr><th>じゃま</th><td>相手があと1つで羊を取りそうなとき、相手の犬を自分の犬に入れかえる。</td></tr>
+    <tr><th>一斉回収</th><td>盤の上の自分の犬をまとめて手元に戻す。</td></tr>
+    <tr><th>決め手</th><td>一度に何か所も置いて、羊の4つの角を一気にそろえる。</td></tr>
+  </table>
+  <p class="note">犬が足りないとカードは使えないので、使うタイミングをよく考えましょう。</p>
+  <div class="pno">8</div>
+</section>
+
+<!-- 9 終わり・Q&A -->
+<section class="page">
+  <h2><span class="num">9</span>ゲームの終わり</h2>
+  <div class="box navy">
+    <p>盤の上から<b>羊がいなくなった</b>ら、その時点でゲームはおしまいです。</p>
+    <p><b>① 羊をいちばん多く持っている人の勝ち。</b><br><b>② 羊の数が同じなら、手元に残っている犬が多い人の勝ち。</b><br>それも同じなら、引き分けです。</p>
+  </div>
+  <h2 style="margin-top:7mm"><span class="num">?</span>こんなときは？</h2>
+  <table>
+    <tr><th>Q. 手元の犬がいなくなった</th><td>犬は置けません。「犬を連れ戻す」で盤から自分の犬を戻すか、カードで自分の犬を空白にして戻しましょう。</td></tr>
+    <tr><th>Q. 自分で自分の犬を囲んだ</th><td>自分の番なので戻りません。そのまま盤に残ります。</td></tr>
+    <tr><th>Q. ずっと前から囲まれている犬は？</th><td>戻るのは、ほかの人の番に<b>囲みが完成したとき</b>（まわりに犬が入ったとき）だけです。</td></tr>
+    <tr><th>Q. 一度に2匹以上囲んだ</th><td>囲まれた犬はすべて持ち主の手元に戻ります。</td></tr>
+    <tr><th>Q. 一度に2匹以上の羊がそろった</th><td>そろった羊はすべて手に入れられます。</td></tr>
+    <tr><th>Q. 手札がいっぱい</th><td>カードは引けません。使うか、捨てる（自分の番を使う）と、また引けるようになります。</td></tr>
+  </table>
+  <div class="pno">9</div>
+</section>
+
+<!-- 10 早見表 -->
+<section class="page">
+  <h2><span class="num">★</span>早見表</h2>
+  <div class="box">
+    <p style="font-family:var(--pop);color:var(--brown)">準備</p>
+    <p>犬10匹・犬カード2枚を持つ ／ 羊は人数＋1匹（まん中に1匹＋1人1匹ずつ）</p>
+  </div>
+  <div class="box">
+    <p style="font-family:var(--pop);color:var(--brown)">自分の番（どれか1つ）</p>
+    <p><span class="tag or">A</span>犬を置く　<span class="tag or">B</span>カードを引く（人数分まで）　<span class="tag or">C</span>カードを使う<br><span class="tag or">D</span>犬を連れ戻す　<span class="tag or">E</span>カードを捨てる</p>
+  </div>
+  <div class="row">
+    <div class="box" style="margin:0">
+      <p style="font-family:var(--pop);color:var(--brown)">羊</p>
+      <p>4つの角が全部自分の犬 → 自分のもの</p>
+      <div class="fig"><div data-fig="mini-sheep"></div></div>
+    </div>
+    <div class="box" style="margin:0">
+      <p style="font-family:var(--pop);color:var(--brown)">囲み</p>
+      <p>ほかの人の番に上下左右をうめられた犬 → 持ち主の手元へ</p>
+      <div class="fig"><div data-fig="mini-sur"></div></div>
+    </div>
+  </div>
+  <div class="box">
+    <p style="font-family:var(--pop);color:var(--brown)">犬カード</p>
+    <p>空き → 自分の犬 ／ 相手の犬 → 自分の犬 ／ 自分の犬 → 空白<br>0°・90°・180°・270°に回せる ／ 空きと相手の犬の数だけ手元の犬が必要</p>
+  </div>
+  <div class="box navy">
+    <p><b>おわり：</b>盤の羊がいなくなったら。羊が多い人の勝ち（同じなら手元の犬が多い人）。</p>
+  </div>
+  <p class="center note" style="margin-top:6mm">デモプレイ版では、CPUを相手にこのルールで遊べます。</p>
+  <div class="pno">10</div>
+</section>
+
+<script>
+// 図を描く：lines=線の本数。dogs:[x,y,色]（交点）、sheep:[cx,cy]（マス）、marks:[x,y,種類]
+(function () {
+  var IMG = { black: "../assets/img/dog_black.png", blue: "../assets/img/dog_blue.png", purple: "../assets/img/dog_purple.png", beige: "../assets/img/dog_beige.png" };
+  function board(o) {
+    var L = o.lines || 4, cs = o.cell || 15, m = cs * 0.75, size = (L - 1) * cs + m * 2, mm = function (v) { return v + "mm"; };
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + mm(size) + '" height="' + mm(size) + '" viewBox="0 0 ' + size + " " + size + '">';
+    s += '<rect x="0" y="0" width="' + size + '" height="' + size + '" rx="3" fill="#fbfaf7"/>';
+    for (var i = 0; i < L; i++) {
+      var v = m + i * cs;
+      s += '<line x1="' + v + '" y1="' + (m * 0.35) + '" x2="' + v + '" y2="' + (size - m * 0.35) + '" stroke="#95a5c6" stroke-width="' + (cs * 0.07) + '" stroke-linecap="round"/>';
+      s += '<line y1="' + v + '" x1="' + (m * 0.35) + '" y2="' + v + '" x2="' + (size - m * 0.35) + '" stroke="#95a5c6" stroke-width="' + (cs * 0.07) + '" stroke-linecap="round"/>';
+    }
+    var P = function (x) { return m + x * cs; };
+    (o.cells || []).forEach(function (c) { s += '<circle cx="' + P(c[0] + 0.5) + '" cy="' + P(c[1] + 0.5) + '" r="' + cs * 0.3 + '" fill="#e2b9a0" opacity=".8"/>'; });
+    (o.dots || []).forEach(function (c) { s += '<circle cx="' + P(c[0]) + '" cy="' + P(c[1]) + '" r="' + cs * 0.22 + '" fill="#95a5c6" opacity=".55"/>'; });
+    (o.marks || []).filter(function (k) { return k[2] !== "x" && k[2] !== "ring"; }).forEach(function (k) {
+      var x = P(k[0]), y = P(k[1]), r = cs * 0.38;
+      if (k[2] === "ok") s += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="rgba(214,150,115,.6)"/>';
+      if (k[2] === "new") s += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="#e0503c" stroke-width="' + cs * 0.08 + '" stroke-dasharray="' + cs * 0.15 + " " + cs * 0.1 + '"/>';
+      if (k[2] === "ring") s += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="#e0503c" stroke-width="' + cs * 0.09 + '"/>';
+      if (k[2] === "choose") s += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="rgba(120,200,120,.55)"/>';
+      if (k[2] === "x") { var d = cs * 0.22; s += '<path d="M' + (x - d) + " " + (y - d) + "L" + (x + d) + " " + (y + d) + "M" + (x + d) + " " + (y - d) + "L" + (x - d) + " " + (y + d) + '" stroke="#af5932" stroke-width="' + cs * 0.1 + '" stroke-linecap="round"/>'; }
+      if (k[2] === "empty") s += '<circle cx="' + x + '" cy="' + y + '" r="' + cs * 0.12 + '" fill="#95a5c6"/>';
+    });
+    (o.sheep || []).forEach(function (c) { var w = cs * 1.25, h = w * 0.7; s += '<image href="../assets/img/sheep.png" x="' + (P(c[0] + 0.5) - w / 2) + '" y="' + (P(c[1] + 0.5) - h / 2) + '" width="' + w + '" height="' + h + '"/>'; });
+    (o.dogs || []).forEach(function (d) { var w = cs * 1.05, h = w * 0.66; s += '<image href="' + IMG[d[2]] + '" x="' + (P(d[0]) - w / 2) + '" y="' + (P(d[1]) - h / 2) + '" width="' + w + '" height="' + h + '"' + (d[3] ? ' opacity="' + d[3] + '"' : "") + "/>"; });
+    (o.marks || []).filter(function (k) { return k[2] === "x" || k[2] === "ring"; }).forEach(function (k) {
+      var x = P(k[0]), y = P(k[1]), r = cs * 0.38;
+      if (k[2] === "ok") s += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="rgba(214,150,115,.6)"/>';
+      if (k[2] === "new") s += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="#e0503c" stroke-width="' + cs * 0.08 + '" stroke-dasharray="' + cs * 0.15 + " " + cs * 0.1 + '"/>';
+      if (k[2] === "ring") s += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="#e0503c" stroke-width="' + cs * 0.09 + '"/>';
+      if (k[2] === "choose") s += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="rgba(120,200,120,.55)"/>';
+      if (k[2] === "x") { var d = cs * 0.22; s += '<path d="M' + (x - d) + " " + (y - d) + "L" + (x + d) + " " + (y + d) + "M" + (x + d) + " " + (y - d) + "L" + (x - d) + " " + (y + d) + '" stroke="#af5932" stroke-width="' + cs * 0.1 + '" stroke-linecap="round"/>'; }
+      if (k[2] === "empty") s += '<circle cx="' + x + '" cy="' + y + '" r="' + cs * 0.12 + '" fill="#95a5c6"/>';
+    });
+    return s + "</svg>";
+  }
+  var F = {
+    "place-sheep": { lines: 4, cell: 17, cells: [[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]], sheep: [[1, 1]] },
+    "place-dog": { lines: 4, cell: 17, dots: [[0,0],[1,0],[2,0],[3,0],[0,1],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[3,2],[0,3],[1,3],[2,3],[3,3]], dogs: [[1, 1, "black"], [2, 2, "blue"]] },
+    "setup": { lines: 10, cell: 9.5, sheep: [[4, 4], [2, 2], [6, 5]] },
+    "sheep-before": { lines: 4, cell: 17, sheep: [[1, 1]], dogs: [[1, 1, "black"], [2, 1, "black"], [1, 2, "black"]], marks: [[2, 2, "new"]] },
+    "sheep-after": { lines: 4, cell: 17, sheep: [[1, 1]], dogs: [[1, 1, "black"], [2, 1, "black"], [1, 2, "black"], [2, 2, "black"]] },
+    "sheep-mixed": { lines: 4, cell: 17, sheep: [[1, 1]], dogs: [[1, 1, "black"], [2, 1, "black"], [1, 2, "black"], [2, 2, "blue"]], marks: [[2, 2, "x"]] },
+    "sur-1": { lines: 5, cell: 8.5, dogs: [[2, 2, "blue"], [1, 2, "black"], [3, 2, "black"], [2, 1, "black"], [2, 3, "black"]], marks: [[2, 3, "new"], [2, 2, "ring"]] },
+    "sur-2": { lines: 5, cell: 8.5, dogs: [[1, 2, "black"], [3, 2, "black"], [2, 1, "black"], [2, 3, "black"]], marks: [[2, 2, "choose"]] },
+    "sur-3": { lines: 5, cell: 8.5, dogs: [[2, 2, "black"], [1, 2, "black"], [3, 2, "black"], [2, 1, "black"], [2, 3, "black"]] },
+    "multi-1": { lines: 5, cell: 10, dogs: [[2, 2, "black"], [1, 2, "black"], [3, 2, "purple"], [2, 1, "blue"], [2, 3, "blue"]], marks: [[2, 3, "new"], [2, 2, "ring"]] },
+    "multi-2": { lines: 5, cell: 10, dogs: [[1, 2, "black"], [3, 2, "purple"], [2, 1, "blue"], [2, 3, "blue"]], marks: [[2, 2, "x"]] },
+    "card-1": { lines: 4, cell: 19, dogs: [[0, 0, "blue"], [1, 1, "black"], [2, 1, "purple"], [1, 2, "black"]], marks: [[1, 0, "ok"], [2, 1, "ok"], [1, 2, "ok"]] },
+    "card-2": { lines: 4, cell: 19, dogs: [[0, 0, "blue"], [1, 1, "black"], [1, 0, "black"], [2, 1, "black"]], marks: [[1, 2, "empty"]] },
+    "mini-sheep": { lines: 3, cell: 13, sheep: [[0, 0]], dogs: [[0, 0, "black"], [1, 0, "black"], [0, 1, "black"], [1, 1, "black"]] },
+    "mini-sur": { lines: 3, cell: 13, dogs: [[1, 1, "blue"], [0, 1, "black"], [2, 1, "black"], [1, 0, "black"], [1, 2, "purple"]], marks: [[1, 1, "ring"]] }
+  };
+  // 山形を回した図
+  var base = [[0, -1], [-1, 0], [1, 0]];
+  for (var r = 0; r < 4; r++) {
+    var cells = base.map(function (c) { var x = c[0], y = c[1]; for (var i = 0; i < r; i++) { var t = x; x = -y; y = t; } return [x + 1, y + 1, "ok"]; });
+    F["rot-" + r] = { lines: 3, cell: 11, marks: cells.concat([[1, 1, "empty"]]) };
+  }
+  document.querySelectorAll("[data-fig]").forEach(function (el) { el.innerHTML = board(F[el.dataset.fig]); });
+  document.title = "羊とイッヌ ルールブック";
+})();
+</script>
+</body>
+</html>
