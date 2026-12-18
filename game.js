@@ -328,6 +328,10 @@
   var cfg = { count: 2, types: ["human", "normal", "normal", "normal", "normal"], speed: 1 };
   var G = null, ui = { mode: "place", sel: -1, rot: 0, hover: null, busy: false, paused: false, token: 0, marks: [], justPut: {}, choose: null, setupHover: null };
   var board, fxLayer;
+  // スマホ・タブレット（指で操作）かどうか
+  var TOUCH = window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  var TAP = TOUCH ? "タップ" : "クリック";
+  var TWICE = TOUCH ? "（同じ所をもう一度タップで決定）" : "";
 
   function show(id) {
     document.querySelectorAll(".screen").forEach(function (s) { s.classList.toggle("active", s.id === id); });
@@ -465,7 +469,7 @@
     var box = $("g-actions"), hint = $("g-hint"), m = G.phase === "setup" ? G.setupIdx : G.turn, P = G.P[m];
     if (G.phase === "over") { box.innerHTML = '<h3>ゲームセット</h3><div class="abtns"><button class="btn primary" id="a-again">もう一度</button></div>'; $("a-again").onclick = startGame; hint.textContent = ""; return; }
     if (P.cpu) { box.innerHTML = "<h3>" + PL[m].name + "（CPU・" + LEVELS[P.level].name + "）が考えています…</h3>"; hint.textContent = ""; return; }
-    if (G.phase === "setup") { box.innerHTML = "<h3>" + PL[m].name + "：羊を置こう</h3>"; hint.textContent = "盤のマス（線で囲まれた四角）をクリックすると、羊を置けます。"; return; }
+    if (G.phase === "setup") { box.innerHTML = "<h3>" + PL[m].name + "：羊を置こう</h3>"; hint.textContent = "盤のマス（線で囲まれた四角）を" + TAP + "すると、羊を置けます。" + TWICE; return; }
     var limit = G.n;
     var h = "<h3>" + PL[m].name + " の番：どれか1つ</h3><div class=\"abtns\">" +
       '<button class="btn' + (ui.mode === "place" ? " on" : "") + '" id="a-place"' + (P.hand > 0 ? "" : " disabled") + ">犬を置く</button>" +
@@ -496,9 +500,9 @@
       };
     });
     var hints = {
-      place: "線の交わる所をクリックして犬を置きます。羊の四つ角を自分の犬でそろえると、その羊を手に入れられます。",
-      recall: "盤の上の自分の犬をクリックすると、手持ちに連れ戻せます。",
-      card: "盤の上で使う場所をクリック。橙の丸の所が書き換わります（空き→自分の犬、相手の犬→自分の犬、自分の犬→空白）。カードをもう一度押すか R キーで回せます。"
+      place: "線の交わる所を" + TAP + "して犬を置きます" + TWICE + "。羊の四つ角を自分の犬でそろえると、その羊を手に入れられます。",
+      recall: "盤の上の自分の犬を" + TAP + "すると、手持ちに連れ戻せます" + TWICE + "。",
+      card: "盤の上で使う場所を" + TAP + TWICE + "。橙の丸の所が書き換わります（空き→自分の犬、相手の犬→自分の犬、自分の犬→空白）。" + (TOUCH ? "カードをもう一度タップするか「↻ 90°回す」で回せます。" : "カードをもう一度押すか R キーで回せます。")
     };
     hint.textContent = hints[ui.mode] + (P.hand === 0 && ui.mode === "place" ? "（手持ちの犬がいません）" : "");
   }
@@ -722,14 +726,14 @@
     return { cx: cx, cy: cy };
   }
   function onMove(ev) {
-    if (!G || G.phase === "over") return;
+    if (!G || G.phase === "over" || ev.pointerType !== "mouse") return;
     var p = boardPos(ev);
     if (G.phase === "setup") { ui.setupHover = cellFrom(p); renderUILayer(); return; }
     if (!ui.hover || ui.hover.x !== p.x || ui.hover.y !== p.y) { ui.hover = { x: p.x, y: p.y }; renderUILayer(); }
   }
   function onClick(ev) {
     if (!G || ui.busy || ui.choose) return;
-    var p = boardPos(ev), touch = ev.pointerType === "touch";
+    var p = boardPos(ev), touch = ev.pointerType !== "mouse";
     if (G.phase === "setup") {
       if (G.P[G.setupIdx].cpu || !ui.resolveSheep) return;
       var c = cellFrom(p); if (!c || G.sheep[c.cy * C + c.cx]) return;
@@ -778,7 +782,7 @@
       window.SheepRules.open(0, function () { window.SheepRules.stop(); show("scr-game"); ui.paused = false; $("g-pause").textContent = "⏸ 一時停止"; });
     };
     board.addEventListener("pointermove", onMove);
-    board.addEventListener("pointerleave", function () { ui.hover = null; ui.setupHover = null; if (G) renderUILayer(); });
+    board.addEventListener("pointerleave", function (e) { if (e.pointerType !== "mouse") return; ui.hover = null; ui.setupHover = null; if (G) renderUILayer(); });
     board.addEventListener("pointerup", onClick);
     board.addEventListener("contextmenu", function (e) { if (ui.mode === "card") { e.preventDefault(); rotate(); } });
     document.addEventListener("keydown", function (e) {

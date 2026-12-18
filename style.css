@@ -6,6 +6,9 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:700}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+.rotate-tip{display:none;margin:0;font-size:.85rem;color:#6b7590;text-align:center}
 button{font:inherit;color:inherit;cursor:pointer}
 img{user-select:none;-webkit-user-drag:none}
 #app{position:relative;min-height:100%}
@@ -189,6 +192,71 @@ a.btn{display:block;text-align:center;text-decoration:none}
   .board{width:min(100%,calc(100dvh - 250px))}
   .side{order:2}
   .log{max-height:160px}
+}
+/* スマホ（たて） */
+@media (max-width:600px){
+  #scr-title{padding:14px}
+  .title-wrap{gap:18px}
+  .title-side{min-width:0;width:100%}
+  .menu .btn.big{padding:12px 18px;font-size:1.05rem}
+  .setup-box{padding:18px 14px}
+  .prow{flex-wrap:wrap;gap:6px}
+  .prow .seg{flex-basis:100%;justify-content:flex-start}
+  .row.end .btn{flex:1}
+  #scr-rules{padding:8px 8px 12px}
+  .rules-foot .btn{padding:8px 12px;font-size:.9rem}
+  #scr-game{padding:6px 6px 12px;gap:6px}
+  .g-head{gap:4px}
+  .g-head .btn.small{padding:6px 9px;font-size:.78rem;white-space:nowrap}
+  .turn{flex:1;min-width:0;justify-content:center;font-size:.92rem;gap:4px}
+  .turn img{height:22px}
+  .turn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .turn small{display:none}
+  .panel{min-width:124px}
+  .panel .st{font-size:.8rem;gap:6px}
+  .abtns .btn{flex:1 1 auto}
+  .hcard{width:58px}
+  .cardops .btn{flex:1 1 auto;padding:8px 10px;font-size:.88rem}
+}
+@media (orientation:portrait) and (max-width:600px){
+  .rotate-tip{display:block}
+}
+/* スマホ（よこ）：盤を高さいっぱいにして、左右に情報 */
+@media (orientation:landscape) and (max-height:560px){
+  .title-circle{width:min(42vw,82dvh)}
+  .logo{font-size:min(9vw,15dvh)}
+  #scr-setup{padding:8px}
+  .setup-box{padding:12px 18px}
+  .setup-box h2{margin-bottom:6px;font-size:1.2rem}
+  .setup-box .row{margin:6px 0}
+  .prow{padding:4px 10px;margin:4px 0}
+  .prow img{width:34px}
+  #scr-title{padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left))}
+  .menu{gap:8px}
+  .menu .btn.big{padding:9px 16px;font-size:.98rem}
+  #scr-rules{padding:4px max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));gap:4px}
+  .stage-wrap{width:min(100%,calc((100dvh - 100px) * 16 / 9))}
+  .caption{min-height:0;font-size:.85rem}
+  .rules-head .btn.small,.rules-foot .btn{padding:4px 10px;font-size:.8rem}
+  #scr-game{padding:4px max(8px,env(safe-area-inset-right)) 4px max(8px,env(safe-area-inset-left));gap:4px}
+  .g-head .btn.small{padding:4px 10px;font-size:.78rem}
+  .turn{font-size:.9rem}
+  .turn img{height:22px}
+  .g-main{grid-template-columns:minmax(120px,170px) auto minmax(170px,1fr);gap:8px;align-items:start}
+  .panels{flex-direction:column;overflow-x:hidden;overflow-y:auto;max-height:calc(100dvh - 52px)}
+  .panel{min-width:0;flex:0 0 auto}
+  .board{width:calc(100dvh - 52px)}
+  .side{max-height:calc(100dvh - 52px);overflow-y:auto}
+  .actions{padding:8px}
+  .abtns .btn{padding:6px 10px;font-size:.82rem}
+  .hcard{width:48px}
+  .side>*{flex-shrink:0}
+  .log{max-height:none}
+  .panel .ph{flex-wrap:wrap;gap:4px}
+  .panel .ph .nm{white-space:nowrap}
+  .panel .ph .tag{font-size:.66rem;white-space:nowrap}
+  .cardops .btn{padding:5px 10px;font-size:.8rem}
+  .hint{font-size:.8rem}
 }
 @media (prefers-reduced-motion:reduce){
   .t-sheep,.t-dog{animation:none}

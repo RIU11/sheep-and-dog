@@ -44,7 +44,7 @@
         { c: 2, id: 57, t: [0, 0] }
       ],
       caps: [
-        "【羊】羊の四つ角を自分の犬で取ると、手に入れられます。（クリックで進みます）",
+        "【羊】羊の四つ角を自分の犬で取ると、手に入れられます。（クリック・タップで進みます）",
         "黒が、羊の左下の角に犬を置きます。",
         "青も犬を置きます。",
         "黒が、羊の左上の角に。",
@@ -76,7 +76,7 @@
         { c: 3, id: 57, fade: true, d: 0.5 }
       ],
       caps: [
-        "【犬】犬は囲われると戻ってきます。（クリックで進みます）",
+        "【犬】犬は囲われると戻ってきます。（クリック・タップで進みます）",
         "左：黒が青の犬の右に置きました。青の犬は、黒に4方向を囲まれます。",
         "囲われた青の犬は、手持ちに戻ります。",
         "自分のターンで相手の犬を囲ったので、黒はあいた所に犬を置くかどうか選べます。",
@@ -109,7 +109,7 @@
         { c: 2, id: 59, t: [0.23333, -0.14699] }
       ],
       caps: [
-        "【カード】カードを使うと強制的に書き換えられます。（クリックで進みます）",
+        "【カード】カードを使うと強制的に書き換えられます。（クリック・タップで進みます）",
         "紫の形のカードを、90°回して使います。",
         "カードの形も90°回ります。",
         "盤に重ねます。",
@@ -228,7 +228,7 @@
     el.caption.textContent = s.caps[Math.min(step, s.caps.length - 1)] || "";
     if (s.groups.length) {
       var sm = document.createElement("small");
-      sm.textContent = step < s.groups.length ? "スライドをクリックするとアニメーションが進みます（" + step + "/" + s.groups.length + "）" : "アニメーションおわり（" + step + "/" + s.groups.length + "）";
+      sm.textContent = step < s.groups.length ? "スライドを" + (window.matchMedia && matchMedia("(hover: none) and (pointer: coarse)").matches ? "タップ" : "クリック") + "するとアニメーションが進みます（" + step + "/" + s.groups.length + "）" : "アニメーションおわり（" + step + "/" + s.groups.length + "）";
       el.caption.appendChild(sm);
     }
     Array.prototype.forEach.call(el.dots.children, function (b, i) { b.classList.toggle("on", i === cur); });
